@@ -1,0 +1,50 @@
+{
+  id: "edge_https_auto_click",
+  name: "Edge HTTPS自动继续访问",
+  author: "YourName",
+  desc: "自动点击Edge浏览器的“高级”和“继续访问（不安全）”按钮，用于自签名或内网环境",
+  version: 1,
+  apps: [
+    {
+      id: "com.microsoft.emmx",
+      name: "Microsoft Edge 浏览器",
+      groups: [
+        {
+          key: "edge_advanced",
+          name: "点击高级",
+          desc: "点击 证书错误页面上的“高级”按钮",
+          quickFind: true,
+          matchTime: 10000,
+          matchers: [
+            {
+              text: "高级"
+            }
+          ],
+          actions: [
+            {
+              type: "click"
+            }
+          ]
+        },
+        {
+          key: "edge_proceed",
+          name: "点击继续访问",
+          desc: "点击‘继续访问（不安全）’链接",
+          quickFind: true,
+          matchTime: 10000,
+          matchers: [
+            {
+              textMatches: "继续访问.*不安全"
+            }
+          ],
+          actions: [
+            {
+              type: "click",
+              delay: 600
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
